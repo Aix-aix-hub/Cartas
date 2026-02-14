@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tercera Carta Secreta</title>
+
+<style>
+  * {
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: url('https://i.pinimg.com/originals/3b/fd/e8/3bfde868cfb772f5347e67aaf5c7273e.gif') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  .screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .active {
+    display: flex;
+  }
+
+  .password-screen {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  .key {
+    background-color: #949494;
+    border: 2px solid #000000;
+    border-radius: 10px;
+    font-size: 20px;
+    padding: 15px;
+    cursor: pointer;
+  }
+
+  .input-display {
+    font-size: 24px;
+    margin-top: 20px;
+    letter-spacing: 8px;
+  }
+
+  .notepad {
+    background-color: #949494;
+    border: 3px solid #000000;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 520px;
+    height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .banner-img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+  }
+
+  .note-content {
+    padding: 25px;
+    overflow-y: auto;
+    line-height: 1.7;
+  }
+
+  .note-content h3 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 26px;
+  }
+
+  .note-content p {
+    text-align: justify;
+    margin-top: 12px;
+  }
+
+  .spotify {
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Ingresa la contraseña</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+
+    <img
+      src="https://i.pinimg.com/736x/3d/1f/e9/3d1fe94335c4fcfaf28284604459bc0e.jpg"
+      class="banner-img"
+      alt="banner romántico"
+    >
+
+    <div class="note-content">
+      <h3>TE ADOROO</h3>
+
+      <p>
+        Si estás leyendo esta tercera carta… entonces de verdad has llegado
+        lejos. No sé si esto es cursi, dramático o simplemente muy yo,
+        pero quería que cada carta fuera como un pedacito de lo que siento.
+      </p>
+
+      <p>
+        A veces me pregunto si tú entiendes cuánto te quiero.
+        No es un “te quiero” pequeño… es uno de esos que se quedan,
+        incluso cuando intento hacerme la fuerte.
+      </p>
+
+      <p>
+        Realmente quería hacer esta última carta la más dramática y explicarte
+        todo lo malo que me haces sentir, porque tú no eres así y hacerte ver
+        que en serio me lastimas demasiado. Me haz hecho llorar días seguidos
+        por no entender tu comportamiento pero se supone que es un día feliz
+        y hay que transmitir cosas bonitas, por lo mismo espero que te haya
+        gustado todo esto, porque realmente te quiero demasiado. Jamás había
+        hecho un detalle así por nadie, literalmente eres el primero.
+      </p>
+
+      <p>
+        Si abriste esta primero, te ganaste 1 mes de nitro + bendición lunar + robuxs ✨
+      </p>
+
+      <!-- 🎵 Canción -->
+      <div class="spotify">
+        <iframe style="border-radius:12px"
+          src="https://open.spotify.com/embed/track/6kdCN6gTWLcLxmLXoUcwuI"
+          width="100%" height="80" frameBorder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const correctPassword = '2712';
+  let input = '';
+
+  function enterDigit(digit) {
+    if (input.length < 4) input += digit;
+
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorrecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta Secreta by myeya</title>
+
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  /* Corazones animados */
+  .hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .heart {
+    position: absolute;
+    animation: fall linear forwards;
+    color: rgba(255, 0, 0, 0.6);
+    font-size: 20px;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Pantallas */
+  .screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    flex-direction: column;
+  }
+
+  .active {
+    display: flex;
+  }
+
+  .password-screen {
+    flex-direction: column;
+  }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  .key {
+    background-color: #f28b82;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px;
+    padding: 15px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .key:hover {
+    background-color: #e57373;
+    transform: translateY(-2px);
+  }
+
+  .input-display {
+    font-size: 24px;
+    margin-top: 20px;
+    letter-spacing: 8px;
+  }
+
+  /* Notepad */
+  .notepad {
+    background-color: rgba(255, 240, 246, 0.95);
+    border: 3px solid #f28b82;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 520px;
+    height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    padding: 0;
+  }
+
+  .banner-img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-top-left-radius: 17px;
+    border-top-right-radius: 17px;
+  }
+
+  .note-content {
+    padding: 25px;
+    width: 100%;
+    line-height: 1.6;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+  }
+
+  .note-content h3 {
+    text-align: center;
+    font-size: 28px;
+    margin-top: 0;
+  }
+
+  .spotify {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- Corazones animados -->
+<div class="hearts"></div>
+
+<!-- Pantalla contraseña -->
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Ingresa la contraseña</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<!-- Pantalla carta -->
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+
+    <img src="https://i.pinimg.com/736x/4f/53/51/4f535131f67f641c7809182001a7e7b4.jpg" class="banner-img" alt="banner romántico">
+
+    <div class="note-content">
+      <h3>Emu soy yo</h3>
+
+      <p>¡YUPI! ¡Lograste descifrar la primera contraseña! Qué genial eres, Neicito. Por eso te quiero tanto.</p>
+      <p>Espero que leas esto hasta el final, porque realmente me costó un mundo hacer todo esto; la programación no es nada sencilla.</p>
+      <p>Qué dolor de cabeza tratar de recordar el día en que nos conocimos, pero estoy segura de que formalmente empezamos a hablar el <strong>16 de noviembre de 2024</strong>.</p>
+      <p>Es increíble cómo terminé aquí, ¡OMG! Estoy tan sorprendida, de verdad.</p>
+      <p>Creo que si alguien me preguntara: “Hey, Alexa, ¿te gusta Nei?”, yo sin duda diría que para nada… que solo es un rarito callado que posiblemente hasta me cae un poco mal.</p>
+      <p>Entonces me pregunto, ¿cómo terminaste gustándome? Y aunque quisiera dar una respuesta súper romántica, en realidad es sencillo: <strong>Nei me gusta porque es Nei</strong>. Es único, a decir verdad. Me estresa un poco… bueno, bastante, pero wow.</p>
+      <p>Si me preguntaran por ti, sin duda diría lo mucho que te quiero y la forma en la que caí por ti, que fue tan estúpida. Es increíble que solo por cómo hablabas de Neuvi me fleché. Es tan tonto, pero me encantaba oírte y ver cómo me molestabas por no poder completar el abismo… y sigo sin poder completarlo, damn.</p>
+      <p>Me encantaba cuando no ponías tantos peros para jugar conmigo. ¿Será que ya no te gusto y por eso pones tantas excusas?</p>
+      <p>Oh, amaba cómo todo era tan inocente, cómo yo forzaba la conversación y tú la seguías de inmediato.</p>
+      <p>Me hubiese gustado poner más, pero adivina… me puse a chillar como niña chiquita extrañando todo eso y mejor vayamos a lo interesante. Todas las cartas tienen un premio por haber leído todo. Jiji, aquí te tocó elegirlo a ti; las otras dos sí tienen, pero esta que es tan emotiva es mejor que tú elijas el precio justo de lo que deseas, yo lo cumplo.</p>
+
+      <div class="spotify">
+        <iframe style="border-radius:12px"
+          src="https://open.spotify.com/embed/track/0laLzrH5PsoA7HpGw2vCVh?si=MWgZyunFTaWPTnaJmjmOqA"
+          width="100%" height="80" frameBorder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Corazones animados
+  function crearCorazones() {
+    const heartsContainer = document.querySelector('.hearts');
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 10000);
+    }, 400);
+  }
+  crearCorazones();
+
+  // Contraseña
+  const correctPassword = '1016';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) input += digit;
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorrecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
